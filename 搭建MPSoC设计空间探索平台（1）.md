@@ -13,27 +13,27 @@ MULTICUBE是一个开源MPSoC架构探索平台，为芯片设计者在设计早
 
 建议使用Ubuntu 12.04，因为项目的历史原因，在我们尝试过14.04/16.04版本之后，12.04版本是最适合的。
 
-工具及库安装
-g++
-flex
-bison
-cmake
-zlib1g
-zlib1g-dev
-libtinyxml-dev
-SystemC-2.2.0
+1. 工具及库安装
+* g++
+* flex
+* bison
+* cmake
+* zlib1g
+* zlib1g-dev
+* libtinyxml-dev
+* SystemC-2.2.0
 注意：1-7可以借助于apt-get进行安装，而SystemC则需要下载之后手动安装。
 
-Build SCoPE
+2. Build SCoPE
 在编译SCoPE之前，先设置一下环境变量，包括
-CXX
-SYSTEMC
-SCOPE_HOME
-SCOPE_XML_PLUGIN
-PATH=$PATH:$SCOPE_HOME/bin
+* CXX
+* SYSTEMC
+* SCOPE_HOME
+* SCOPE_XML_PLUGIN
+* PATH=$PATH:$SCOPE_HOME/bin
 然后在下载的SCoPE-V1.1.5主目录下，执行make all就行（网站上面提示make libraries是错误的）。
 
-可能的错误：uc_fops.h
+3. 可能的错误：uc_fops.h
 解决方法：在头文件中加入include <cstddef>
 
 编译完成后，执行make test应该是有问题的，比较合适的做法是进入test目录下面，针对某一个test进行测试。
