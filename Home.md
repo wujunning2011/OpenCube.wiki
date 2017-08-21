@@ -15,3 +15,4 @@ Developers:
 * Junning Wu: wujunning11@gmail.com
 * Hongyu Meng: menghongyu2014@ia.ac.cn
 * Xin Huang: huangxin2015@ia.ac.cn
+* Xiaomei Zhang：zhangxiaomei2016@ia.ac.cn
