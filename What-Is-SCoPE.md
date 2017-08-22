@@ -3,15 +3,15 @@
 ## What is the scope?
 
 SCoPE is the acronym for System Co Simulation and Performance estimation. Basically, provides all the elements necessary to model and Simulate a robot, Embedded Platform, including the different hardware components (Processor, bus, Memory System (RTOS), software, drivers, and application software. The Components are described in SystemC and is implemented as a library that provides scope for the elements. Modelling virtual Platforms are The following::
-•	bags for POSIX interfaces and software Implementation
-•	The abstract - model of the RTOS
-•	The Abstract model of the Processor
-•	model of instruction cache
-•	TLM – bus
-•	Integration of Device Drivers based on Linux
-•	Models of Basic peripherals (timer, DMA, Memory,...)
-•	Ethernet
-•	Noc - Interface
+* bags for POSIX interfaces and software Implementation
+* The abstract - model of the RTOS
+* The Abstract model of the Processor
+* model of instruction cache
+* TLM – bus
+* Integration of Device Drivers based on Linux
+* Models of Basic peripherals (timer, DMA, Memory,...)
+* Ethernet
+* Noc - Interface
 Scope allows to simulate the embedded software application developed on a POSIX Interface or bags. Such software should be developed in C / C + +, since Scope only accepts source code as input. This is an interpreter, scope is not Binary, or an emulator, or ISS (Instruction Set Simulator).
 
 ## Simulate a Project SCoPE
@@ -34,7 +34,8 @@ See the file install Distribution.
 ## Creation of a virtual Platform
 
 A virtual platform is generated as any other design in SystemC. Below we give an example of a platform with a monoprocesadora arm920t that executes an algorithm of Bubble sort Management:
-/*!
+
+`/*!
  * \file sc_main.cpp
  * \brief Start routines for H.264 video coder
  */
@@ -93,6 +94,7 @@ int sc_main(int argc, char **argv) {
 
 	return 0;
 }
+`
 
 A Node is basically a computer element of autonomous, with its own operating system and one or more Processors. There can be only one operating system for each Node. Each Processor has a list of processes that must Start statically at the beginning of the simulation. In this case we have a Single Node with a single processor that starts a task on "user _ Code". This function is described in the example and what it does is to call the entry point of the application software that we want to simulate (in this case, UC _ main()).
 
