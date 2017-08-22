@@ -44,16 +44,16 @@ A Node is basically a computer element of autonomous, with its own operating sys
 
 The application software should be written on a POSIX Interface or bags. Each file must be compiled separately, using the compiler of scope, scope-g++. Compilation flags will be the same as those of the original software project as those set for the compilation with scope. These flags are:
 
---scope-cpu=cpu_to_use
---scope-method=asm-sentences,op-cost
---scope-crosscompiler=cross_compiler_name
---scope-api=posix,ucos,ucos/posix
---scope-verbose
---scope-preserve-files
---scope-large-cache
---scope-language=c,c++
---scope-optimizations
---scope-hw
+* --scope-cpu=cpu_to_use
+* --scope-method=asm-sentences,op-cost
+* --scope-crosscompiler=cross_compiler_name
+* --scope-api=posix,ucos,ucos/posix
+* --scope-verbose
+* --scope-preserve-files
+* --scope-large-cache
+* --scope-language=c,c++
+* --scope-optimizations
+* --scope-hw
 
 Next We see a Makefile template that could serve as the basis for any Software Project:
 
