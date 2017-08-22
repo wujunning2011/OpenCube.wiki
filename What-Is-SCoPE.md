@@ -2,31 +2,32 @@
 
 ## What is the scope?
 
-SCoPE is the acronym for System Co Simulation and Performance estimation. Basically, provides all the elements necessary to model and Simulate a robot, Embedded Platform, including the different hardware components (Processor, bus, Memory System (RTOS), software, drivers, and application software. The Components are described in SystemC and is implemented as a library that provides scope for the elements. Modelling virtual Platforms are The following::
+SCoPE is the acronym for System Co Simulation and Performance estimation. Basically, provides all the elements necessary to model and Simulate a robot, Embedded Platform, including the different hardware components (Processor, bus, Memory System (RTOS), software, drivers, and application software. The Components are described in SystemC and is implemented as a library that provides SCoPE for the elements. Modelling virtual Platforms are The following::
 * bags for POSIX interfaces and software Implementation
 * The abstract - model of the RTOS
 * The Abstract model of the Processor
-* model of instruction cache
+* Model of instruction cache
 * TLM – bus
 * Integration of Device Drivers based on Linux
 * Models of Basic peripherals (timer, DMA, Memory,...)
 * Ethernet
 * Noc - Interface
-Scope allows to simulate the embedded software application developed on a POSIX Interface or bags. Such software should be developed in C / C + +, since Scope only accepts source code as input. This is an interpreter, scope is not Binary, or an emulator, or ISS (Instruction Set Simulator).
+SCoPE allows to simulate the embedded software application developed on a POSIX Interface or bags. Such software should be developed in C / C + +, since Scope only accepts source code as input. This is an interpreter, SCoPE is not Binary, or an emulator, or ISS (Instruction Set Simulator).
 
 ## Simulate a Project SCoPE
 
-The Philosophy of SCoPE is to require a minimum effort on the part of the designer to simulate their projects. Basically, the Designer Writes a software implementation on a POSIX interface, compiled with the compiler creates Scope, virtual Platform and link it all in the same executable SystemC. In summary, these are the steps to follow:
-1. To create a Virtual Model of the SystemC Platform using elements provided by Scope (processors, Peripheral bus,...)
-2. Define the tasks and functions of SW Entrance on Platform Model
-3. To compile the sources with the scope compiler Implementation
-4. To compile the sources written in SystemC hardware with G + + standard.
-5. To link all the objects in the same executable
-6 the simulation Run.
+The Philosophy of SCoPE is to require a minimum effort on the part of the designer to simulate their projects. Basically, the Designer Writes a software implementation on a POSIX interface, compiled with the compiler creates SCoPE, virtual Platform and link it all in the same executable SystemC. In summary, these are the steps to follow:
+
+* To create a Virtual Model of the SystemC Platform using elements provided by Scope (processors, Peripheral bus,...)
+* Define the tasks and functions of SW Entrance on Platform Model
+* To compile the sources with the scope compiler Implementation
+* To compile the sources written in SystemC hardware with G + + standard.
+* To link all the objects in the same executable
+* The simulation Run.
 
 The results of Simulation Scope are the statistics for each Processor execution time consumption, changes of Context, etc.
 
-## Installation scope
+## Installation SCoPE
 
 See the file install Distribution.
 
@@ -35,72 +36,14 @@ See the file install Distribution.
 
 A virtual platform is generated as any other design in SystemC. Below we give an example of a platform with a monoprocesadora arm920t that executes an algorithm of Bubble sort Management:
 
-`/*!
- * \file sc_main.cpp
- * \brief Start routines for H.264 video coder
- */
+![](http://wx3.sinaimg.cn/mw690/5a75aaa5ly1fisgn2iks7j20gh0kdt9p.jpg)
 
-#include <iostream>
-using namespace std;
-
-#include "sc_scope.h"
-
-int uc_main(void);
-/*
- * User application
- */
-void * user_code(void *) {
-	uc_main();
-}
-
-/*
- * sc_main
- */
-#define NUM_NODES 1
-int sc_main(int argc, char **argv) {
-	UC_rtos_class *rtos;
-	vector<UC_rtos_class *> rtos_list;
-	UC_TLM_bus_class *bus;
-	UC_TLM_bus_class *hub;
-
-	for (int node = 0; node < NUM_NODES; node++) {
-		// Create OS & processors
-		rtos = new UC_rtos_class(1, "arm926t");
-		(*rtos)[0]->new_process(user_code, NULL, "bubble");
-		rtos_list.push_back(rtos);
-
-		// Generate bus & hub
-		bus = new UC_TLM_bus_class(sc_gen_unique_name("HAL"), 100000000, RAM_START);
-		hub = new UC_TLM_bus_class(sc_gen_unique_name("hub"), 100000000);
-
-		// Processor to bus binding
-		(*rtos)[0]->bind(bus);
-		bus->bind(hub);
-		
-		// Memory instantiation
-		UC_hw_memory *mem = new UC_hw_memory(sc_gen_unique_name("mem"), RAM_START, RAM_START + RAM_SIZE - 1, 100/*resp.time(ns)*/);
-		hub->bind(mem);
-
-		bus->generate_memory_map();
-	}
-
-	sc_start(100,SC_MS);
-	cout << "Main finish" << endl;
-	cout << "Simulated time: " << sc_time_stamp() << endl;
-
-	for (int i = 0; i < NUM_NODES; i++) {
-		delete rtos_list[i];
-	}
-
-	return 0;
-}
-`
-
-A Node is basically a computer element of autonomous, with its own operating system and one or more Processors. There can be only one operating system for each Node. Each Processor has a list of processes that must Start statically at the beginning of the simulation. In this case we have a Single Node with a single processor that starts a task on "user _ Code". This function is described in the example and what it does is to call the entry point of the application software that we want to simulate (in this case, UC _ main()).
+A Node is basically a computer element of autonomous, with its own operating system and one or more Processors. There can be only one operating system for each Node. Each Processor has a list of processes that must Start statically at the beginning of the simulation. In this case we have a Single Node with a single processor that starts a task on "user_code". This function is described in the example and what it does is to call the entry point of the application software that we want to simulate (in this case, UC_main()).
 
 ## Compilation of the application software
 
-The application software should be written on a POSIX Interface or bags. Each file must be compiled separately, using the compiler of scope, scope - G + +. Compilation flags will be the same as those of the original software project as those set for the compilation with scope. These flags are:
+The application software should be written on a POSIX Interface or bags. Each file must be compiled separately, using the compiler of scope, scope-g++. Compilation flags will be the same as those of the original software project as those set for the compilation with scope. These flags are:
+
 --scope-cpu=cpu_to_use
 --scope-method=asm-sentences,op-cost
 --scope-crosscompiler=cross_compiler_name
@@ -114,57 +57,20 @@ The application software should be written on a POSIX Interface or bags. Each fi
 
 Next We see a Makefile template that could serve as the basis for any Software Project:
 
-# SCoPE options:
-SCOPE_CXX = scope-g++
-SCOPE_FLAGS = --scope-method=asm-sentences --scope-crosscompiler=arm-linux-gcc
-SCOPE_INC_DIR =	-I$(SCOPE_HOME)/scope \
-			-I$(SYSTEMC)/include \
-			-I$(SCOPE_HOME)/TLM2/include/tlm
+![](http://wx2.sinaimg.cn/mw690/5a75aaa5ly1fisgo05dnpj20fd0d7aap.jpg)
 
-# Compiler options:
-CXX = g++
-DEBUG = -g
-OPT = -O0
-CFLAGS = $(DEBUG) $(OPT) -c
-INC_DIR =
-LIB_DIR = -L$(SYSTEMC)/lib-linux -L$(SCOPE_HOME)/scope -L$(SCOPE_HOME)/tinyxml
-LIB = -lscope -ltinyxml -lsystemc -lpthread -lrt
-
-OBJS =
-OUT =
-
-.PHONY: $(OUT)
-# Link:
-$(OUT): $(OBJS) sc_main.o
-	$(CXX) $(LIB_DIR) $^ -o $@ $(LIB)
-
-# Parse and compile software application files:
-%.o: %.cpp
-	$(SCOPE_CXX) $(SCOPE_FLAGS) $(CFLAGS) $(INC_DIR) $^ -o $@
-
-# Compile sc_main.cpp with standar g++
-sc_main.o : sc_main.cpp
-	$(CXX) $(CFLAGS) $(SCOPE_INC_DIR) $^ -o $@
-
-# Clean:
-.PHONY: clean distclean
-clean:
-	rm -rf $(OBJS) sc_main.o
-
-distclean: clean
-	rm -rf $(OUT)
-
-Just fill in the file compiling and compiler flags necessary (Paths of inclusion, preprocessor definitions, etc). It is important to note that the hardware sources must be compiled with the native G + +. Only the files compiled with scope of application software.
+Just fill in the file compiling and compiler flags necessary (Paths of inclusion, preprocessor definitions, etc). It is important to note that the hardware sources must be compiled with the native g++. Only the files compiled with scope of application software.
 
 ## The SCoPE compiler
 
 The SCoPE compiler is actually a wrapper that is calling to different applications in this order:
-•	preprocessor
-•	parser
-•	Identification of Reconstruction with blocks
-•	cross - Compilation
-•	characterization of Basic blocks
-•	Touchdown pesos per Basic Block
+
+* preprocessor
+* parser
+* Identification of Reconstruction with blocks
+* cross - Compilation
+* characterization of Basic blocks
+* Touchdown pesos per Basic Block
 
 The preprocessing and the parsing is done separately for the compilation to native and Cross compilation. This is because each toolchain does not have the same headers or accepts the same options. Is used to simulate the native version, while the version that is used to characterize Cross.
 
