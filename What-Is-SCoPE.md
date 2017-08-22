@@ -1,6 +1,6 @@
 # SCoPE
 
-## What is the scope?
+## What is the SCoPE?
 
 SCoPE is the acronym for System Co Simulation and Performance estimation. Basically, provides all the elements necessary to model and Simulate a robot, Embedded Platform, including the different hardware components (Processor, bus, Memory System (RTOS), software, drivers, and application software. The Components are described in SystemC and is implemented as a library that provides SCoPE for the elements. Modelling virtual Platforms are The following::
 * bags for POSIX interfaces and software Implementation
@@ -42,7 +42,7 @@ A Node is basically a computer element of autonomous, with its own operating sys
 
 ## Compilation of the application software
 
-The application software should be written on a POSIX Interface or bags. Each file must be compiled separately, using the compiler of scope, scope-g++. Compilation flags will be the same as those of the original software project as those set for the compilation with scope. These flags are:
+The application software should be written on a POSIX Interface or bags. Each file must be compiled separately, using the compiler of SCoPE, scope-g++. Compilation flags will be the same as those of the original software project as those set for the compilation with SCoPE. These flags are:
 
 * --scope-cpu=cpu_to_use
 * --scope-method=asm-sentences,op-cost
